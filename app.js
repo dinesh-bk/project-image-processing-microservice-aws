@@ -1,9 +1,9 @@
-import express from "express";
+import express from 'express';
 import {
   filterImageFromURL,
   deleteLocalFiles,
   validateImageURL,
-} from "./util/util.js";
+} from './util/util.js';
 
 // Init the express application
 const app = express();
@@ -14,17 +14,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Root
-app.get("/", (req, res) => {
-  res.send("Image Processsing Microservice Logis is Ready!");
+app.get('/', (req, res) => {
+  res.send('Image Processsing Microservice Logis is Ready!');
 });
 
-app.get("/filteredimage", async (req, res) => {
+app.get('/filteredimage', async (req, res) => {
   const imgUrl = req.query.image_url;
 
   if (!imgUrl) {
     return res.status(400).json({
-      error: "Missing required search parameter: image_url",
-      usage: "/filteredimage?image_url=URL_HERE",
+      error: 'Missing required search parameter: image_url',
+      usage: '/filteredimage?image_url=URL_HERE',
     });
   }
 
@@ -41,7 +41,7 @@ app.get("/filteredimage", async (req, res) => {
     res.status(200).sendFile(filteredPath, (err) => {
       if (err) {
         res.status(500).send({
-          message: "error sending the file.",
+          message: 'error sending the file.',
           error: err.message,
         });
       }
@@ -51,14 +51,14 @@ app.get("/filteredimage", async (req, res) => {
     });
   } catch (error) {
     res.status(422).send({
-      message: "Unable to process image. Check the URL.",
+      message: 'Unable to process image. Check the URL.',
       error: error.message,
     });
   }
 });
 
 app.use((req, res) => {
-  res.status(404).json({ message: "Resource you are looking is not found!" });
+  res.status(404).json({ message: 'Resource you are looking is not found!' });
 });
 
 export default app;
