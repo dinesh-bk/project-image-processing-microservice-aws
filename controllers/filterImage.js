@@ -2,7 +2,7 @@ import {
   filterImageFromURL,
   deleteLocalFiles,
   validateImageURL,
-} from './util/util.js';
+} from '../util/util.js';
 
 export const filterImage = async (req, res) => {
   const imgUrl = req.query.image_url;
