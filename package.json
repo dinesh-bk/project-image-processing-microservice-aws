@@ -1,21 +1,28 @@
 {
-    "name": "project-2-image-processing-microservice-aws",
-    "version": "1.0.0",
-    "description": "",
-    "license": "ISC",
-    "author": "dbk",
-    "type": "module",
-    "main": "server.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "dev": "node --watch server.js"
-    },
-    "dependencies": {
-        "dotenv": "17.4.2",
-        "express": "5.2.1",
-        "jimp": "1.6.1"
-    },
-    "devDependencies": {
-        "@types/express": "5.0.6"
-    }
+  "name": "project-2-image-processing-microservice-aws",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "dbk",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "jimp": "1.6.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "eslint": "10.2.0",
+    "prettier": "3.8.2"
+  }
 }
