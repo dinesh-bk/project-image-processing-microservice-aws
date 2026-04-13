@@ -1,6 +1,6 @@
 import express from 'express';
-import { filterImage } from './controllers/filterImage.js';
 // Init the express application
+import { apiRouter as filterImageRoute } from './routes/filterImageRoute.js';
 const app = express();
 
 // Use the the json middleware instead of bodyparser
@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
   res.send('Image Processsing Microservice Logis is Ready!');
 });
 
-app.get('/filteredimage', filterImage);
+app.use('/', filterImageRoute);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Resource you are looking is not found!' });
