@@ -10,7 +10,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Root
 app.get('/', (req, res) => {
-  res.send('Image Processsing Microservice Logis is Ready!');
+  res.send('Image Processsing Microservice Logic is Ready!');
 });
 
 app.use('/', filterImageRoute);
